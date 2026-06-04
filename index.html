@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Velocity Drive — Premium pre-owned and new vehicles. Browse our curated inventory, use our loan calculator, and connect instantly." />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>Velocity Drive | Premium Automotive Marketplace</title>
+
+  <!-- Preconnect fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== SKIP LINK ===================== -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a href="#" class="site-header__logo" aria-label="Velocity Drive — Home">
+        <span class="logo__icon" aria-hidden="true">⟩V⟨</span>
+        <span class="logo__text">Velocity<em>Drive</em></span>
+      </a>
+
+      <nav class="site-nav" role="navigation" aria-label="Primary navigation">
+        <ul class="site-nav__list" role="list">
+          <li><a href="#inventory" class="site-nav__link">Inventory</a></li>
+          <li><a href="#calculator" class="site-nav__link">Loan Calc</a></li>
+          <li>
+            <button class="site-nav__link site-nav__wishlist-btn" id="wishlist-toggle-btn" aria-label="Saved cars" aria-expanded="false">
+              Saved
+              <span class="wishlist-badge" id="wishlist-badge" aria-live="polite" aria-atomic="true">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+          <span class="theme-toggle__icon" aria-hidden="true" id="theme-icon">☀</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" hidden>
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-menu__list" role="list">
+        <li><a href="#inventory" class="mobile-menu__link">Inventory</a></li>
+        <li><a href="#calculator" class="mobile-menu__link">Loan Calc</a></li>
+        <li><button class="mobile-menu__link" id="mobile-wishlist-btn">Saved Cars</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <main id="main-content">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid-lines"></div>
+        <div class="hero__glow hero__glow--1"></div>
+        <div class="hero__glow hero__glow--2"></div>
+      </div>
+      <div class="hero__content container">
+        <p class="hero__eyebrow">Premium Automotive Marketplace</p>
+        <h1 class="hero__heading" id="hero-heading">
+          Find Your<br/><em>Perfect Drive</em>
+        </h1>
+        <p class="hero__subtext">Curated inventory. Transparent pricing. Zero pressure.</p>
+        <div class="hero__search-wrap">
+          <label for="hero-search" class="sr-only">Search vehicles by make, model or keyword</label>
+          <input
+            type="search"
+            id="hero-search"
+            class="hero__search"
+            placeholder="Search make, model, year…"
+            autocomplete="off"
+            aria-label="Search vehicles"
+          />
+          <span class="hero__search-icon" aria-hidden="true">⌕</span>
+        </div>
+        <div class="hero__stats" aria-label="Inventory statistics">
+          <div class="hero__stat">
+            <span class="hero__stat-num" id="stat-total">—</span>
+            <span class="hero__stat-label">Vehicles</span>
+          </div>
+          <div class="hero__stat">
+            <span class="hero__stat-num">12</span>
+            <span class="hero__stat-label">Brands</span>
+          </div>
+          <div class="hero__stat">
+            <span class="hero__stat-num">★ 4.9</span>
+            <span class="hero__stat-label">Rating</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__scroll-hint" aria-hidden="true">scroll ↓</div>
+    </section>
+
+    <!-- ===================== INVENTORY ===================== -->
+    <section class="inventory-section" id="inventory" aria-labelledby="inventory-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-heading" id="inventory-heading">Browse Inventory</h2>
+          <p class="section-sub" id="results-count" aria-live="polite" aria-atomic="true">Loading vehicles…</p>
+        </header>
+
+        <div class="inventory-layout">
+
+          <!-- Sidebar Filters -->
+          <aside class="filters-sidebar" aria-label="Filter vehicles">
+            <div class="filters-sidebar__header">
+              <h3 class="filters-sidebar__title">Refine</h3>
+              <button class="filters-sidebar__reset" id="reset-filters" aria-label="Reset all filters">Reset</button>
+            </div>
+
+            <!-- Make filter -->
+            <fieldset class="filter-group">
+              <legend class="filter-group__label">Make</legend>
+              <div class="filter-group__options" id="filter-make" role="group" aria-label="Filter by make"></div>
+            </fieldset>
+
+            <!-- Body type filter -->
+            <fieldset class="filter-group">
+              <legend class="filter-group__label">Body Type</legend>
+              <div class="filter-group__options" id="filter-body" role="group" aria-label="Filter by body type"></div>
+            </fieldset>
+
+            <!-- Price range -->
+            <fieldset class="filter-group">
+              <legend class="filter-group__label">
+                Price Range
+                <span class="filter-group__value" id="price-display">Any</span>
+              </legend>
+              <label for="price-range" class="sr-only">Maximum price</label>
+              <input type="range" id="price-range" class="range-slider" min="10000" max="200000" step="5000" value="200000" aria-describedby="price-display" />
+              <div class="range-slider__labels" aria-hidden="true">
+                <span>$10k</span><span>$200k</span>
+              </div>
+            </fieldset>
+
+            <!-- Year range -->
+            <fieldset class="filter-group">
+              <legend class="filter-group__label">Year (Min)</legend>
+              <label for="year-range" class="sr-only">Minimum year</label>
+              <input type="range" id="year-range" class="range-slider" min="2018" max="2025" step="1" value="2018" aria-describedby="year-display" />
+              <div class="range-slider__labels" aria-hidden="true">
+                <span>2018</span>
+                <span id="year-display" aria-live="polite">2025</span>
+              </div>
+            </fieldset>
+
+            <!-- Condition -->
+            <fieldset class="filter-group">
+              <legend class="filter-group__label">Condition</legend>
+              <div class="filter-group__options" id="filter-condition" role="group" aria-label="Filter by condition">
+                <label class="filter-chip">
+                  <input type="checkbox" value="New" class="filter-chip__input" data-filter="condition" />
+                  <span class="filter-chip__label">New</span>
+                </label>
+                <label class="filter-chip">
+                  <input type="checkbox" value="Used" class="filter-chip__input" data-filter="condition" />
+                  <span class="filter-chip__label">Used</span>
+                </label>
+                <label class="filter-chip">
+                  <input type="checkbox" value="Certified" class="filter-chip__input" data-filter="condition" />
+                  <span class="filter-chip__label">Certified</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Sort -->
+            <div class="filter-group">
+              <label for="sort-select" class="filter-group__label">Sort By</label>
+              <select id="sort-select" class="filter-select" aria-label="Sort inventory">
+                <option value="default">Featured</option>
+                <option value="price-asc">Price: Low → High</option>
+                <option value="price-desc">Price: High → Low</option>
+                <option value="year-desc">Newest First</option>
+                <option value="mileage-asc">Lowest Mileage</option>
+              </select>
+            </div>
+
+            <!-- Mobile filter toggle (button appears on mobile only) -->
+            <button class="filters-sidebar__apply" id="apply-filters-mobile">Apply Filters</button>
+          </aside>
+
+          <!-- Vehicle Grid -->
+          <div class="inventory-main">
+            <div class="inventory-toolbar">
+              <div class="inventory-toolbar__search-wrap">
+                <label for="inventory-search" class="sr-only">Search inventory</label>
+                <input type="search" id="inventory-search" class="inventory-toolbar__search" placeholder="Search inventory…" autocomplete="off" />
+              </div>
+              <button class="filters-mobile-trigger" id="filters-mobile-trigger" aria-expanded="false" aria-controls="filters-drawer">
+                <span aria-hidden="true">⊟</span> Filters
+              </button>
+            </div>
+
+            <!-- Active filters display -->
+            <div class="active-filters" id="active-filters" role="region" aria-label="Active filters" aria-live="polite"></div>
+
+            <div class="vehicle-grid" id="vehicle-grid" role="list" aria-label="Vehicle inventory" aria-busy="true"></div>
+
+            <!-- No results -->
+            <div class="no-results" id="no-results" hidden aria-live="polite">
+              <p class="no-results__icon" aria-hidden="true">🚫</p>
+              <h3>No vehicles found</h3>
+              <p>Try adjusting your filters or search term.</p>
+              <button class="btn btn--outline" id="no-results-reset">Clear All Filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LOAN CALCULATOR ===================== -->
+    <section class="calculator-section" id="calculator" aria-labelledby="calc-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-heading" id="calc-heading">Auto Loan Calculator</h2>
+          <p class="section-sub">Estimate your monthly payment in real time</p>
+        </header>
+
+        <div class="calculator-card" role="form" aria-label="Auto loan calculator">
+          <div class="calculator-card__inputs">
+
+            <div class="calc-field">
+              <label for="calc-price" class="calc-field__label">Vehicle Price</label>
+              <div class="calc-field__input-wrap">
+                <span class="calc-field__prefix" aria-hidden="true">$</span>
+                <input type="number" id="calc-price" class="calc-field__input" value="45000" min="1000" max="500000" step="500" aria-describedby="calc-price-hint" />
+              </div>
+              <span id="calc-price-hint" class="calc-field__hint">Enter the vehicle's total price</span>
+            </div>
+
+            <div class="calc-field">
+              <label for="calc-down" class="calc-field__label">Down Payment</label>
+              <div class="calc-field__input-wrap">
+                <span class="calc-field__prefix" aria-hidden="true">$</span>
+                <input type="number" id="calc-down" class="calc-field__input" value="5000" min="0" step="500" aria-describedby="calc-down-hint" />
+              </div>
+              <span id="calc-down-hint" class="calc-field__hint">Amount paid upfront</span>
+            </div>
+
+            <div class="calc-field">
+              <label for="calc-apr" class="calc-field__label">
+                APR (%)
+                <span class="calc-field__value" id="apr-display" aria-live="polite">6.9%</span>
+              </label>
+              <input type="range" id="calc-apr" class="range-slider" min="1" max="25" step="0.1" value="6.9" aria-describedby="apr-display" />
+              <div class="range-slider__labels" aria-hidden="true"><span>1%</span><span>25%</span></div>
+            </div>
+
+            <div class="calc-field">
+              <label for="calc-term" class="calc-field__label">Loan Term</label>
+              <div class="calc-field__term-options" id="calc-term" role="group" aria-label="Loan term options">
+                <label class="term-pill">
+                  <input type="radio" name="loan-term" value="24" class="term-pill__input" />
+                  <span class="term-pill__label">24 mo</span>
+                </label>
+                <label class="term-pill">
+                  <input type="radio" name="loan-term" value="36" class="term-pill__input" />
+                  <span class="term-pill__label">36 mo</span>
+                </label>
+                <label class="term-pill">
+                  <input type="radio" name="loan-term" value="48" class="term-pill__input" />
+                  <span class="term-pill__label">48 mo</span>
+                </label>
+                <label class="term-pill">
+                  <input type="radio" name="loan-term" value="60" class="term-pill__input" checked />
+                  <span class="term-pill__label">60 mo</span>
+                </label>
+                <label class="term-pill">
+                  <input type="radio" name="loan-term" value="72" class="term-pill__input" />
+                  <span class="term-pill__label">72 mo</span>
+                </label>
+                <label class="term-pill">
+                  <input type="radio" name="loan-term" value="84" class="term-pill__input" />
+                  <span class="term-pill__label">84 mo</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="calculator-card__result" aria-live="polite" aria-atomic="true">
+            <div class="calc-result__monthly">
+              <span class="calc-result__label">Monthly Payment</span>
+              <span class="calc-result__amount" id="monthly-payment">$0</span>
+            </div>
+            <div class="calc-result__breakdown">
+              <div class="calc-result__item">
+                <span>Loan Amount</span>
+                <span id="res-loan-amount">$0</span>
+              </div>
+              <div class="calc-result__item">
+                <span>Total Interest</span>
+                <span id="res-total-interest">$0</span>
+              </div>
+              <div class="calc-result__item">
+                <span>Total Cost</span>
+                <span id="res-total-cost">$0</span>
+              </div>
+            </div>
+            <p class="calc-result__disclaimer">* Estimates only. Contact us for exact financing rates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WHY US ===================== -->
+    <section class="why-section" aria-labelledby="why-heading">
+      <div class="container">
+        <h2 class="section-heading" id="why-heading">The Velocity Difference</h2>
+        <ul class="why-grid" role="list">
+          <li class="why-card">
+            <span class="why-card__icon" aria-hidden="true">🔍</span>
+            <h3 class="why-card__title">Verified Inventory</h3>
+            <p class="why-card__text">Every vehicle undergoes a 150-point inspection before listing.</p>
+          </li>
+          <li class="why-card">
+            <span class="why-card__icon" aria-hidden="true">💬</span>
+            <h3 class="why-card__title">Instant Connect</h3>
+            <p class="why-card__text">Chat directly via WhatsApp — no forms, no wait.</p>
+          </li>
+          <li class="why-card">
+            <span class="why-card__icon" aria-hidden="true">📋</span>
+            <h3 class="why-card__title">Transparent Pricing</h3>
+            <p class="why-card__text">No hidden fees. What you see is what you pay.</p>
+          </li>
+          <li class="why-card">
+            <span class="why-card__icon" aria-hidden="true">🛡</span>
+            <h3 class="why-card__title">Certified Protection</h3>
+            <p class="why-card__text">Certified Pre-Owned vehicles include extended warranty coverage.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand">
+          <span class="logo__text">Velocity<em>Drive</em></span>
+          <p>Premium vehicles. Real people. Zero pressure.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer navigation">
+          <a href="#inventory">Inventory</a>
+          <a href="#calculator">Loan Calc</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </nav>
+      </div>
+      <p class="site-footer__copy">© 2025 Velocity Drive. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===================== VEHICLE DETAIL MODAL ===================== -->
+  <div class="modal-overlay" id="vehicle-modal" role="dialog" aria-modal="true" aria-labelledby="modal-car-title" hidden>
+    <article class="modal" role="document">
+      <button class="modal__close" id="modal-close" aria-label="Close vehicle details">✕</button>
+      <div class="modal__body" id="modal-body">
+        <!-- Injected by JS -->
+      </div>
+    </article>
+  </div>
+
+  <!-- ===================== WISHLIST DRAWER ===================== -->
+  <aside class="wishlist-drawer" id="wishlist-drawer" role="dialog" aria-modal="true" aria-label="Saved vehicles" hidden>
+    <div class="wishlist-drawer__header">
+      <h2 class="wishlist-drawer__title">Saved Vehicles</h2>
+      <button class="modal__close" id="wishlist-close" aria-label="Close saved vehicles">✕</button>
+    </div>
+    <div class="wishlist-drawer__body" id="wishlist-body">
+      <!-- Injected by JS -->
+    </div>
+  </aside>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
